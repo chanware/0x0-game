@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>0x0 — A Chanware Game</title>
+
+  <!--
+    FONT: Source Code Pro Bold (weight 700).
+    Loaded from Google Fonts. Every digit paddle and every piece of UI text
+    uses this face. main.js waits for the font to finish loading before it
+    creates any PIXI.Text objects — otherwise the first frame would render
+    the digits in a fallback font and the hitboxes wouldn't match the visuals.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!--
+    PIXIJS v7 — the WebGL renderer that draws everything.
+    Loaded as a classic (non-module) script so it attaches the global `PIXI`
+    object, which is what the filter bundle below expects to find.
+  -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.4.2/pixi.min.js"></script>
+
+  <!--
+    PIXI-FILTERS — community filter pack compatible with PixiJS v7.
+    Provides PIXI.filters.GlowFilter and PIXI.filters.AdvancedBloomFilter,
+    which we use for the neon glow aesthetic. The code in src/ guards every
+    filter usage, so if this CDN is unreachable the game still runs — it just
+    looks flatter.
+  -->
+  <script src="https://unpkg.com/pixi-filters@5.3.0/dist/browser/pixi-filters.js"></script>
+
+  <style>
+    /* Pure black page, no scrollbars, canvas centered. */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      height: 100%;
+      overflow: hidden;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    canvas {
+      display: block;
+      /* Scale the fixed 1280x720 canvas to fit the window while keeping aspect. */
+      max-width: 100vw;
+      max-height: 100vh;
+    }
+    /* Hidden span that forces the browser to actually fetch the bold font
+       before main.js asks `document.fonts` about it. Some browsers lazy-load
+       fonts only when text using them exists in the DOM. */
+    #font-preload {
+      position: absolute;
+      left: -9999px;
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <span id="font-preload">0123456789X</span>
+
+  <!--
+    Entry point. `type="module"` enables ES module imports across src/.
+    NOTE: ES modules are blocked on the file:// protocol in Chromium browsers,
+    so serve the folder with any static server (see README.md):
+        python3 -m http.server 8000
+    then open http://localhost:8000
+  -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
